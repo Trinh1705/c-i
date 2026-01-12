@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <title>Thời tiết Việt Nam</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: "Segoe UI", sans-serif;
+      background: linear-gradient(to bottom, #c3f0c8, #a0dca4);
+      background-image: url('https://xemthoitiet.vn/wp-content/uploads/2022/05/hinh-anh-may.jpg');
+      background-size: cover;
+      background-position: center;
+      background-repeat: no-repeat;
+      color: #333;
+    }
+
+    header {
+      background-color: rgba(0, 128, 0, 0.9);
+      color: white;
+      padding: 12px 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+    }
+
+    header p {
+      margin: 0;
+      font-weight: 500;
+    }
+
+    #clock {
+      font-size: 14px;
+      font-weight: bold;
+    }
+
+    h1 {
+      margin: 30px auto;
+      color: #1c5723;
+      text-align: center;
+      font-size: 32px;
+    }
+
+    .container {
+      text-align: center;
+    }
+
+    select, button {
+      padding: 10px 15px;
+      border-radius: 8px;
+      border: none;
+      font-size: 16px;
+      margin-top: 10px;
+    }
+
+    button {
+      background-color: #2e7d32;
+      color: white;
+      cursor: pointer;
+      transition: background 0.3s ease;
+    }
+
+    button:hover {
+      background-color: #1b5e20;
+    }
+
+    .weather-box {
+      margin: 30px auto;
+      padding: 20px;
+      background: white;
+      border-radius: 15px;
+      box-shadow: 0 4px 20px rgba(0,0,0,0.15);
+      display: inline-block;
+      text-align: center;
+      min-width: 280px;
+    }
+
+    .weather-box p {
+      margin: 8px 0;
+    }
+
+    .footer-decor {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      width: 100%;
+      height: 120px;
+      background: url('https://xemthoitiet.vn/wp-content/themes/xemthoitiet/images/nen-cay.png') no-repeat bottom center;
+      background-size: cover;
+      z-index: -1;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <p>🌦️ Xem nhanh thời tiết toàn quốc</p>
+    <div id="clock">🕒 Đang tải giờ...</div>
+  </header>
+
+  <h1>🌤️ Xem thời tiết các tỉnh Việt Nam</h1>
+
+  <div class="container">
+    <select id="citySelect">
+      <option value="">-- Chọn tỉnh/thành --</option>
+      <option value="21.0285,105.8542">Hà Nội</option>
+      <option value="10.7769,106.7009">TP Hồ Chí Minh</option>
+      <option value="16.0471,108.2062">Đà Nẵng</option>
+      <option value="10.0342,105.722">Cần Thơ</option>
+      <option value="20.8561,106.6822">Hải Phòng</option>
+    <option value="16.4637,107.5909">Thừa Thiên Huế</option>
+    <option value="11.5753,108.1429">Lâm Đồng</option>
+    <option value="11.0036,106.6556">Bình Dương</option>
+    <option value="13.782,109.219">Bình Định</option>
+    <option value="21.0064,107.292">Quảng Ninh</option>
+    <option value="20.4388,106.1621">Nam Định</option>
+    <option value="18.6796,105.6813">Nghệ An</option>
+    <option value="19.807,105.7764">Thanh Hóa</option>
+    <option value="21.3089,105.6049">Vĩnh Phúc</option>
+    <option value="20.6463,106.0511">Hưng Yên</option>
+    <option value="10.493,107.1733">Bà Rịa - Vũng Tàu</option>
+    <option value="12.6675,108.0382">Đắk Lắk</option>
+    <option value="10.0093,105.0772">Kiên Giang</option>
+    <option value="10.5216,105.1259">An Giang</option>
+    <option value="9.6025,105.9739">Sóc Trăng</option>
+    <option value="9.7579,105.6413">Hậu Giang</option>
+    <option value="10.4656,105.6365">Đồng Tháp</option>
+    <option value="10.3759,106.3439">Tiền Giang</option>
+    <option value="10.2434,106.3756">Bến Tre</option>
+    <option value="9.9348,106.3456">Trà Vinh</option>
+    <option value="10.2538,105.9722">Vĩnh Long</option>
+    <option value="9.1768,105.1524">Cà Mau</option>
+    <option value="9.285,105.7243">Bạc Liêu</option>
+    <option value="11.5672,108.9863">Ninh Thuận</option>
+    <option value="11.0904,108.0721">Bình Thuận</option>
+    <option value="11.3116,106.0985">Tây Ninh</option>
+    <option value="13.0882,109.0929">Phú Yên</option>
+    <option value="15.5394,108.019">Quảng Nam</option>
+    <option value="15.1205,108.7923">Quảng Ngãi</option>
+    <option value="14.3498,108.0005">Kon Tum</option>
+    <option value="13.8079,108.109">Gia Lai</option>
+  </select>
+    <button onclick="getWeather()">🔍 Xem</button>
+  </div>
+
+  <div class="weather-box" id="weatherBox" style="display:none">
+    <h2 id="weatherCity"></h2>
+    <p id="weatherDesc"></p>
+    <p id="weatherTemp"></p>
+    <p id="weatherHumidity"></p>
+  </div>
+
+  <div class="footer-decor"></div>
+
+  <script>
+    async function getWeather() {
+      const select = document.getElementById('citySelect');
+      const [lat, lon] = select.value.split(",");
+      const apiKey = "3f9531c065a0cc9b9ed776f8de90e5e0"; // Thay bằng API của bạn nếu cần
+
+      if (!lat || !lon) {
+        alert("Vui lòng chọn tỉnh/thành phố.");
+        return;
+      }
+
+      const url = `https://api.openweathermap.org/data/2.5/weather?lat=${lat}&lon=${lon}&appid=${apiKey}&units=metric&lang=vi`;
+
+      try {
+        const res = await fetch(url);
+        const data = await res.json();
+
+        document.getElementById('weatherBox').style.display = 'block';
+        document.getElementById('weatherCity').innerText = "📍 " + data.name;
+        document.getElementById('weatherDesc').innerText = "🌤️ " + data.weather[0].description;
+        document.getElementById('weatherTemp').innerText = "🌡️ Nhiệt độ: " + data.main.temp + "°C";
+        document.getElementById('weatherHumidity').innerText = "💧 Độ ẩm: " + data.main.humidity + "%";
+      } catch (err) {
+        alert("Không thể lấy dữ liệu thời tiết.");
+        console.error(err);
+      }
+    }
+
+    function updateClock() {
+      const now = new Date();
+      const time = now.toLocaleTimeString('vi-VN');
+      const date = now.toLocaleDateString('vi-VN');
+      document.getElementById("clock").textContent = `🕒 Giờ địa phương: ${time}  ${date}`;
+    }
+    setInterval(updateClock, 1000);
+    updateClock();
+  </script>
+</body>
+</html>
